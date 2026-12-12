@@ -89,6 +89,7 @@ project:
     - title: Appendices #section header, no page
       children:
         - file: appendices/sast_tools.md
+        - file: appendices/2026overview.md
         - file: appendices/definitions.md
         - file: appendices/references.md
 

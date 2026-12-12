@@ -1,0 +1,410 @@
+---
+title: Python Security 2026 Overview
+short_title: Python Security 2026 Overview
+---
+
+**Python Security 2026:Trends and Risks**
+
+## Summary
+
+Python has become one of the most widely used programming languages in scientific computing, data analysis, web services and automation. Its extensive standard library and dynamic nature, however, introduce a large attack surface. Python applications have become an increasingly attractive target for malicious actors.
+
+## Python Popularity and State of the Ecosystem
+
+From a security risk perspective, the popularity of a programming language is a double-edged sword. Widely adopted, actively maintained languages inevitably attract threat actors looking for maximum reach. However, when a dominant language is stewarded by a non-profit organisation—such as the Python Software Foundation (PSF)—that scale also provides distinct defensive advantages:
+
+* **Structured Governance:** Maintenance is well-organised and governed by established, strictly followed security procedures.  
+* **Open Collaboration:** A global community of contributors can openly inspect code, propose patches, and drive security enhancements.  
+* **Aligned Ecosystem:** Both commercial enterprises and non-profit organisations actively invest in the same core objective: keeping the language secure and strengthening its defences.
+
+### Global Developer Reach
+
+Various industry studies attempt to measure the global Python developer base. Synthesising these publications yields a conservative consensus estimate of **12 million Python programmers worldwide** actively writing Python code, scripts, and applications.
+
+The end-user footprint is vastly larger. Countless enterprise systems, data pipelines, and major web applications rely entirely—or in substantial part—on Python under the hood. Multiple industry benchmarks confirm that Python remains the most popular programming technology globally, with its adoption and impact continuing to outpace competing languages.
+
+### Community and Code Hosting Footprint
+
+Python’s scale is clearly visible across major developer communities and public code repositories:
+
+* **Reddit Communities:**  
+  * **r/Python:** 90,000 members, 216,000 weekly visitors, and 2,400 weekly contributors.  
+  * **r/learnpython:** 1,000,000 members, 458,000 weekly visitors, and 3,000 weekly contributions.  
+* **GitHub (the world’s largest code-hosting platform):**  
+  * **Python Repositories (excluding forks):** 7.7 million ([GitHub Search](https://github.com/search?q=python&type=Repositories&ref=advsearch&l=&l=))  
+  * **Notebook Repositories:** 339,000 repositories explicitly tagged as notebooks—the vast majority of which rely on Python ([GitHub Search](https://github.com/search?q=notebook&type=repositories))  
+* **Codeberg:**  
+  * **Python Repositories:** Approximately 8,000 ([codeberg.org](http://codeberg.org))
+
+
+### PyPI and Other Package Repositories in 2026
+
+The official Python Package Index ([PyPI.org](https://pypi.org/)) illustrates the sheer scale of reusable open-source components available to Python developers:
+
+* **Hosted projects (packages):** 964,184  
+* **Registered users:** 1,147,126
+
+Even these figures capture only a fraction of the Python software in existence:
+
+* **Proprietary software** — Commercial and internal enterprise Python applications are rarely published to public indexes.  
+* **Alternative repositories** — Scientific and data-science ecosystems rely heavily on alternative package managers and registries such as Conda, Conda-Forge and Mamba.  
+* **Unpackaged code** — Publishing to PyPI or similar registries requires dedicated packaging effort. Consequently, millions of scripts and applications are distributed directly via source-code repositories rather than through formal package indexes.
+
+The number of projects hosted on PyPI is rising sharply: in under three years, the number of hosted Python projects has almost doubled.
+
+![hostedPyPIpackages](/images/hosted_pypi_packages2026.png)
+
+
+
+### PyPI malware handling in 2026
+
+
+In 2026 PyPI received an average of more than 270 malware reports each month while employing only one full-time security engineer.
+
+There seems from typosquatting to the hijacking of releases for popular projects. In response.
+
+![malicious_packages](/images/malicious_packages_stats2026.png)
+
+![malicious_packages_plot2](/images/pypi_malicious_2026.png)
+
+*source: https://ossf.github.io/malicious-packages/stats/*
+
+Crucially, **PyPI is a distribution repository — not a security auditor.** It does not audit uploaded packages, nor does it guarantee the quality or security of the code within any given package. Adopting robust preventive measures — such as using a reputable [Python SAST tool](https://nocomplexity.com/codeaudit/) and following established security checklists — is therefore essential before installing any package. 
+
+
+
+### Global Search Trends and the AI Shift
+
+Google Trends data confirms that Python’s adoption is genuinely global, with search interest remaining notably high in China compared to other regions:
+
+* 5-Year Global Comparison: Python vs. TypeScript vs. PHP:
+
+![trends_plot1](/images/trends_plot1.png)
+
+*Blue is Python - Source: https://trends.google.com/trends/explore?date=today%205-y&q=%2Fm%2F05z1_,Typescript,php&hl=en-US*
+
+
+* 5-Year Regional Breakdown: Python Worldwide
+
+![trends_plot2](/images/trends_plot2.png)
+
+*Source: https://trends.google.com/trends/explore?date=today%205-y&q=%2Fm%2F05z1_&hl=en-US*
+
+When interpreting search data, it is important to account for a structural shift in developer behaviour. In the pre-AI era, developers relied heavily on search engines to troubleshoot errors and find documentation. Today, programmers increasingly turn to AI coding assistants and chatbots for instant answers, making traditional search engine volume a less direct proxy for day-to-day Python usage than it once was.
+
+### PSF site statistics
+
+One straightforward indicator of the popularity of the Python language is to examine site visits to the key websites hosted by the Python Software Foundation (PSF). Most of these statistics are publicly available at [analytics.python.org](https://analytics.python.org/).
+
+![python_analytics](/images/python_analytics_2026.png)
+
+*source: https://analytics.python.org/*
+
+**docs.python.org:**
+
+* 52.1 million unique visitors over a rolling 12-month period  
+* 11.2 million unique visitors in the last three months (September–December 2026\)  
+* 25.5 million page views in the last three months (September–December 2026\)
+
+Despite people increasingly using search engines and AI assistants to answer their questions, the number of visits to Python's official documentation remains impressive.
+
+**peps.python.org:**
+
+* 7.5 million unique visitors in the last three months (September–December 2026\)  
+* 68.2 million total visits in the same period  
+* An average visit duration of almost 20 minutes
+
+This shows that a large number of people remain actively engaged in creating, reading and reviewing Python Enhancement Proposals (PEPs). The language, and its community, are still very much alive.
+
+### CPython activity
+
+CPython is the reference implementation of Python and the most widely used Python runtime. From a security perspective, a brief review of community activity is therefore worthwhile.
+
+![cpython_commits2026](/images/cpython_commits_2026.png)
+
+
+Over the year from December 2025 to December 2026, CPython averaged **116 commits per week**.
+
+
+| Item | Open | Closed |
+| :---- | :---- | :---- |
+| Issues | 6,771 | 72,591 |
+| Issues labelled “security” | 67 | 646 |
+| Pull requests | 2,466 | 78,545 |
+
+
+
+Given the number of architectures, platforms and Python versions that CPython supports, the open security-issue backlog does not, by itself, indicate cause for alarm. Many reported security issues relate to third-party dependencies, such as TLS implementations, or to design ambiguity in specifications, where incomplete definitions can lead to implementations behaving inconsistently when they interact with other systems or applications. A closer look at CPython’s open security issues suggests that items labelled “security issue” are mostly long-running or lower-impact reports rather than any evidence of problems in the community involved with maintenance.
+
+
+## Python CVEs: The Visibility Gap
+
+The vast majority of security weaknesses and real-world vulnerabilities in Python applications and scripts **are never** formally reported or recorded as Common Vulnerabilities and Exposures (CVEs). This under-reporting stems largely from the administrative complexity of the CVE registration process and the considerable time required to coordinate, validate, and publish an advisory.
+
+![cve_count_2026](/images/python_cve_count_2026.png)
+
+Consequently, the volume of registered CVEs involving Python software remains disproportionately low—particularly when weighed against the nearly one million packages hosted on [PyPI.org](https://pypi.org/), alternative package registries, and the immense estate of closed-source enterprise Python applications.
+
+### The 2026 Surge in AI-Assisted CVE Submissions
+
+In 2026, data shows a noticeable uptick in newly registered Python CVEs. This increase is largely driven by researchers leveraging AI tools to rapidly scan open-source repositories and file low-severity or borderline advisories—often motivated by "CVE farming" to build public portfolios and gain recognition within the security community.
+
+Despite this artificial spike in filings, formal CVE counts still capture only a fraction of actual exposure. Relative to the sheer volume of real-world flaws across the Python ecosystem, official CVE records remain remarkably low—reinforcing why organisations cannot rely on CVE databases alone to measure Python risk.
+
+### Data Source and Methodology
+
+The data underlying this visualisation was retrieved from the National Vulnerability Database ([nvd.nist.gov](https://nvd.nist.gov/)) using the following query:
+* NVD Query: [nvd.nist.gov/vuln/search?keyword=Python\&resultType=statistics](https://nvd.nist.gov/vuln/search?keyword=Python&resultType=statistics)
+
+
+## PyPI Security Blogs
+
+The Python Package Index (PyPI) is the primary public package repository for Python. PyPI provides a range of security features to defend our users and the Python ecosystem from bad actors.
+
+:::{caution}
+The software packages on PyPI are not audit on security. PyPI does **NOT** check if code hosted is trustworthy!
+PyPI cannot guarantee that a package is not malware, has severe weaknesses and should not be installed or used.
+:::
+
+### PyPI Security Blogs 2026
+
+1. [Stricter checks for uploaded distributions on PyPI](https://blog.pypi.org/posts/2026-11-18-stricter-checks-for-uploaded-sdists/)  
+2. [PyPI's redesigned project pages with clearer security signals are now live](https://blog.pypi.org/posts/2026-11-06-ui-updates-complete/)  
+3. [Higher limits for organization projects](https://blog.pypi.org/posts/2026-10-26-higher-limits-for-organization-projects/)  
+4. [PyPI now limits versions to 128 characters](https://blog.pypi.org/posts/2026-10-23-version-length-limit/)  
+5. [Checking email reputation, and allowing Outlook again](https://blog.pypi.org/posts/2026-10-16-email-reputation-and-outlook/)  
+6. [PyPI's developer documentation has moved to dev.pypi.org](https://blog.pypi.org/posts/2026-10-14-dev-docs-move-to-dev-pypi-org/)  
+7. [Incident Report: File Hosting Errors](https://blog.pypi.org/posts/2026-09-08-file-hosting-errors/)  
+8. [Metadata requests no longer tracked in PyPI download counts](https://blog.pypi.org/posts/2026-08-31-download-counts/)  
+9. [How AWS Powers PyPI and the PSF](https://blog.pypi.org/posts/2026-08-14-how-aws-powers-pypi-and-the-psf/)  
+10. [The HTML representation of the index API is now frozen](https://blog.pypi.org/posts/2026-08-11-html-index-is-frozen/)  
+11. [Releases now reject new files after 14 days](https://blog.pypi.org/posts/2026-07-22-releases-now-reject-new-files-after-14-days/)  
+12. [Planned Updates to the PyPI User Interface](https://blog.pypi.org/posts/2026-07-22-ui-updates/)  
+13. [PyPI has completed its second audit](https://blog.pypi.org/posts/2026-04-16-pypi-completes-second-audit/)  
+14. [Incident Report: LiteLLM/Telnyx supply-chain attacks, with guidance](https://blog.pypi.org/posts/2026-04-02-incident-report-litellm-telnyx-supply-chain-attack/)  
+15. [Dispatch from PyPI Land: A Year (and a Half\!) as the Inaugural PyPI Support Specialist](https://blog.pypi.org/posts/2026-01-26-a-year-and-a-half-as-inaugural-pypi-support-specialist/)
+
+
+### PyPI Security Blogs 2025
+
+
+
+1. [PyPI in 2025: A Year in Review](https://blog.pypi.org/posts/2025-12-31-pypi-2025-in-review/)  
+2. [PyPI and Shai-Hulud: Staying Secure Amid Emerging Threats](https://blog.pypi.org/posts/2025-11-26-pypi-and-shai-hulud/)  
+3. [New Login Verification for TOTP-based Logins](https://blog.pypi.org/posts/2025-11-14-login-verification/)  
+4. [Trusted Publishing is popular, now for GitLab Self-Managed and Organizations](https://blog.pypi.org/posts/2025-11-10-trusted-publishers-coming-to-orgs/)  
+5. [Phishing attacks with new domains likely to continue](https://blog.pypi.org/posts/2025-09-23-plenty-of-phish-in-the-sea/)  
+6. [Token Exfiltration Campaign via GitHub Actions Workflows](https://blog.pypi.org/posts/2025-09-16-github-actions-token-exfiltration/)  
+7. [Preventing Domain Resurrection Attacks](https://blog.pypi.org/posts/2025-08-18-preventing-domain-resurrections/)  
+8. [PyPI now serves project status markers in API responses](https://blog.pypi.org/posts/2025-08-14-project-status-markers/)  
+9. [Preventing ZIP parser confusion attacks on Python package installers](https://blog.pypi.org/posts/2025-08-07-wheel-archive-confusion-attacks/)  
+10. [Incident Report: Phishing Attack](https://blog.pypi.org/posts/2025-07-31-incident-report-phishing-attack/)  
+11. [PyPI Users Email Phishing Attack](https://blog.pypi.org/posts/2025-07-28-pypi-phishing-attack/)  
+12. [inbox.ru Domain Prohibition Follow-up](https://blog.pypi.org/posts/2025-07-25-inbox-ru-follow-up/)  
+13. [Prohibiting inbox.ru email domain registrations](https://blog.pypi.org/posts/2025-06-15-prohibiting-inbox-ru-emails/)  
+14. [Incident Report: Organizations Team privileges](https://blog.pypi.org/posts/2025-04-14-incident-report-organization-team-privileges/)  
+15. [Introducing our new Terms of Service](https://blog.pypi.org/posts/2025-02-25-terms-of-service/)  
+16. [PyPI Now Supports Project Archival](https://blog.pypi.org/posts/2025-01-30-archival/)
+
+
+### PyPI Security Blogs 2024
+
+
+1. [Project Quarantine](https://blog.pypi.org/posts/2024-12-30-quarantine/)  
+2. [Supply-chain attack analysis: Ultralytics](https://blog.pypi.org/posts/2024-12-11-ultralytics-attack-analysis/)  
+3. [Malware Package Analysis: aiocpa](https://blog.pypi.org/posts/2024-11-25-aiocpa-attack-analysis/)  
+4. [PyPI now supports digital attestations](https://blog.pypi.org/posts/2024-11-14-pypi-now-supports-digital-attestations/)  
+5. [Safety & Security Engineer: First Year in Review](https://blog.pypi.org/posts/2024-08-16-safety-and-security-engineer-year-in-review/)  
+6. [Incident Report: Leaked GitHub Personal Access Token](https://blog.pypi.org/posts/2024-07-08-incident-report-leaked-admin-personal-access-token/)  
+7. [Prohibiting Outlook email domains](https://blog.pypi.org/posts/2024-06-16-prohibiting-msn-emails/)  
+8. [Expanding Trusted Publisher Support](https://blog.pypi.org/posts/2024-04-17-expanding-trusted-publisher-support/)  
+9. [Malware Distribution and Domain Abuse](https://blog.pypi.org/posts/2024-04-10-domain-abuse/)  
+10. [Incident Report: Unauthorized User Accounts Access](https://blog.pypi.org/posts/2024-04-03-user-account-access/)  
+11. [Announcing a PyPI Support Specialist](https://blog.pypi.org/posts/2024-03-20-announcing-a-pypi-support-specialist/)  
+12. [Malware Reporting Evolved](https://blog.pypi.org/posts/2024-03-06-malware-reporting-evolved/)  
+13. [2FA Required for PyPI](https://blog.pypi.org/posts/2024-01-01-2fa-enforced/)
+
+## Scientific Papers on Python Security
+
+This section provides an opinionated overview of open access scientific publications that are directly related to Python security. Since Python is the most widely used programming language worldwide, academic researchers frequently use Python to publish a research paper that can in potential have an enormous impact.
+
+:::{tip}
+If you miss an imported paper that is not in this list, just use the [edit button on top of this page!](https://github.com/nocomplexity/pythonsecurity/edit/main/appendices/2026overview.md)!
+:::
+
+### 2026 overview
+
+
+
+- Adaptive Hierarchical Evaluation of LLMs and SAST tools for CWE Prediction in Python, https://arxiv.org/abs/2601.01320v1
+
++++
+
+
+
+-  A Prompt-Based Framework for Loop Vulnerability Detection Using Local LLMs, https://arxiv.org/abs/2601.15352
+
++++
+
+
+
+- Beyond Source: An Empirical Study of Python Bytecode Security Risks, https://arxiv.org/abs/2608.12853
+
++++
+
+
+
+- Can Adversarial Code Comments Fool AI Security Reviewers, https://arxiv.org/abs/2602.16741
+
+
++++
+
+
+-  CHASE: LLM Agents for Dissecting Malicious PyPI Packages, https://arxiv.org/abs/2601.06838
+
++++
+
+
+
+- ContraFix: Skill-Enhanced Contrastive Runtime Analysis for Vulnerability Repair, https://arxiv.org/abs/2605.17450
+
+
++++
+
+
+- Cross-Ecosystem Vulnerability Analysis for Python Applications, https://arxiv.org/abs/2603.18693v1 
+
+
++++
+
+
+- CrossCommitVuln-Bench: A Dataset of Multi-Commit Python Vulnerabilities Invisible to Per-Commit Static Analysis, https://arxiv.org/abs/2604.21917
+
+
++++
+
+
+
+- Cutting the Gordian Knot: Detecting Malicious PyPI Packages via a Knowledge-Mining Framework,https://arxiv.org/abs/2601.16463
+
+
++++
+
+
+
+- Detecting Security Vulnerabilities Using Static Aspect Analysis, https://arxiv.org/abs/2601.15154
+
++++
+
+
+- DREA: Decoupled Reasoning and Exploration Agents for Repository-Level Vulnerability Detection, https://arxiv.org/abs/2607.13439
+
+
++++
+
+
+- Learn from Your Mistakes: Tree-like Self-Play for Secure Code LLMs, https://arxiv.org/abs/2606.03489
+
++++
+
+
+- LLM-Enhanced Hierarchical Heterogeneous Graph Representation Learning for Malicious Python Package Detection — https://arxiv.org/abs/2607.03350
+
+
++++
+
+
+- Many Hands Make Light Work: An LLM-based Multi-Agent System for Detecting Malicious PyPI Packages,https://arxiv.org/abs/2601.12148
+
+
++++
+
+
+- Names Can Hurt: Spotting Slopsquatting Risks Caused by Package Name Hallucinations in Local Coding LLMs, https://arxiv.org/abs/2608.23897
+
+
++++
+
+
+- No Snake Oil: Verifying Python Package Builds, https://arxiv.org/abs/2607.21888
+
+
++++
+
+
+- PYPILINE: Malicious PyPI Package Detection via Suspicious API Knowledge and Agent Workflow, https://arxiv.org/abs/2606.19063
+
+
++++
+
+
+- Quality and Security Signals in AI-Generated Python Refactoring Pull Requests, https://arxiv.org/abs/2605.21453
+
+
++++
+
+
+- Securing AI-Generated Code: A Just-in-Time Vulnerability Detection and Remediation Pipeline, https://arxiv.org/abs/2608.16187
+
+
++++
+
+
+- SMTpip: Interpreter-Aware SMT-Based Dependency Conflict Resolution for Restoring Python Source-Code Executability, https://arxiv.org/abs/2608.15886v1 
+
+
++++
+
+
+- SnakeCharmer: Automatic Fuzzing Harness Generation for Pure and Hybrid Python Libraries, https://doi.org/10.1145/3797066 , code on https://github.com/FuturesLab/SnakeCharmer
+
+- The First Large-Scale Systematic Study of Python Class Pollution Vulnerability, https://ieeexplore.ieee.org/document/11573593
+
+
++++
+
+
+- The Range Shrinks, the Threat Remains: Re-evaluating LLM Package Hallucinations on the 2026 Frontier-Model Cohort — https://arxiv.org/abs/2605.17062
+
+-  Uncovering Similar but Different Packages in PyPI and Potential Security Threats, https://doi.org/10.1145/3808217
+
++++
+
+
+- Vulnerability Detection with Interprocedural Context in Multiple Languages: Assessing Effectiveness and Cost of Modern LLMs, https://arxiv.org/abs/2604.08417
+
+
+
+
+## Python 3.15 Security Improvements
+
+Python 3.15 (released October 2026) has again may security improvements. While the release is best known for lazy imports, `frozendict` and a faster JIT, the security changes raise the baseline for everyday Python code.
+
+### Stronger Certificate Validation
+
+The `ssl` module now distrusts a set of [compromised eMudhra](https://emudhra.we-have-a-problem.com/) intermediate CA keys (CVE-2026-115557). Even if the operating system trust store or a package such as `certifi` has not yet been updated, the interpreter itself rejects chains that rely on those keys. This provides an extra layer of defence against certain man-in-the-middle attacks.
+
+HTTPS connections made through the standard library (and the many libraries that depend on it) benefit automatically. Package installation with `pip` is also safer before `pip` itself is upgraded.
+
+### Safer Archive Extraction
+
+The `tarfile` module further tightens its extraction filters. `tarfile.tar_filter()` now rejects crafted link entries that previously could write outside the intended directory (CVE-2026-114583, gh-160097), matching the stricter behaviour already present in `data_filter()`. Path normalisation and Windows drive-letter handling have also been improved.
+
+Code that already uses the recommended filters inherits stronger protection with no changes. For the most robust handling of untrusted archives, the third-party [`fileaudit` module](https://pypi.org/project/fileaudit) remains a the best choice.
+
+### Hardened Cookies and Network Calls
+
+* `http.cookiejar.DefaultCookiePolicy` now ignores cookies that carry a negative `Version` attribute without a proper domain check.  
+* `socket.getaddrinfo()` rejects null bytes in host or port parameters.  
+* `asyncio` TLS connections no longer suffer unbounded memory growth under certain peer behaviour.
+
+Web clients, scrapers and any code that resolves hostnames or processes cookies are less exposed to crafted input.
+
+### Other security related improvements
+
+CLI tools for `gzip`, `tarfile` and `zipfile` no longer place the current directory first on `sys.path`, reducing module-shadowing risks. Bundled libraries (notably libexpat 2.9.0) address multiple CVEs. Path-related edge cases in `zoneinfo`, `tempfile` and Windows-specific code have been closed. The `pip` version shipped with [`ensurepip`](https://libexpat.github.io/) is now 26.2.2, and `mimetypes` on Windows relies solely on the registry.
+
+UTF-8 as the default encoding ([PEP 686](https://peps.python.org/pep-0686/)) removes a class of locale-dependent surprises that occasionally contributed to injection or misinterpretation bugs.
+
+
+Python 3.15 does of course not make insecure or weak Python code secure. It does, however, make common operations, like HTTPS connections, archive extraction, cookie handling and hostname resolution, harder to get wrong.
