@@ -149,7 +149,7 @@ Over the year from December 2025 to December 2026, CPython averaged **116 commit
 Given the number of architectures, platforms and Python versions that CPython supports, the open security-issue backlog does not, by itself, indicate cause for alarm. Many reported security issues relate to third-party dependencies, such as TLS implementations, or to design ambiguity in specifications, where incomplete definitions can lead to implementations behaving inconsistently when they interact with other systems or applications. A closer look at CPython’s open security issues suggests that items labelled “security issue” are mostly long-running or lower-impact reports rather than any evidence of problems in the community involved with maintenance.
 
 
-## Python CVEs: The Visibility Gap
+## Python CVEs
 
 The vast majority of security weaknesses and real-world vulnerabilities in Python applications and scripts **are never** formally reported or recorded as Common Vulnerabilities and Exposures (CVEs). This under-reporting stems largely from the administrative complexity of the CVE registration process and the considerable time required to coordinate, validate, and publish an advisory.
 
@@ -157,11 +157,17 @@ The vast majority of security weaknesses and real-world vulnerabilities in Pytho
 
 Consequently, the volume of registered CVEs involving Python software remains disproportionately low—particularly when weighed against the nearly one million packages hosted on [PyPI.org](https://pypi.org/), alternative package registries, and the immense estate of closed-source enterprise Python applications.
 
-### The 2026 Surge in AI-Assisted CVE Submissions
+### AI-Assisted CVE Submissions
 
 In 2026, data shows a noticeable uptick in newly registered Python CVEs. This increase is largely driven by researchers leveraging AI tools to rapidly scan open-source repositories and file low-severity or borderline advisories—often motivated by "CVE farming" to build public portfolios and gain recognition within the security community.
 
 Despite this artificial spike in filings, formal CVE counts still capture only a fraction of actual exposure. Relative to the sheer volume of real-world flaws across the Python ecosystem, official CVE records remain remarkably low—reinforcing why organisations cannot rely on CVE databases alone to measure Python risk.
+
+### 2025 Python CVEs
+
+- In 2025 17 CVEs are published by the Python Software Foundation (14 in 2024). This CVEs are directly related with Standard Python modules and/or CPython implementation.
+- In 2025 more than 199 CVEs related to Python are registered.
+
 
 ### Data Source and Methodology
 
@@ -323,7 +329,17 @@ If you miss an imported paper that is not in this list, just use the [edit butto
 - Vulnerability Detection with Interprocedural Context in Multiple Languages: Assessing Effectiveness and Cost of Modern LLMs, https://arxiv.org/abs/2604.08417
 
 
+## Status of Python versions
 
+The main branch for Python development is now the future Python 3.16 release. 
+
+![python_versions](/images/python_releases_status2026.png)
+
+*(source: https://devguide.python.org/versions/#supported-versions)*
+
+From a security perspective, many voices will urge you to upgrade to at least Python `3.14`. In practice, however, this is not strictly necessary: a newer, maintained Python version will not automatically make your applications more secure!
+
+Adopting a new major Python version for a large application is rarely as simple as upgrading a few packages. Also bear in mind that all stable Python versions continue to receive urgent security fixes.
 
 ## Python 3.15 Security Improvements
 
