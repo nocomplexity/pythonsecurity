@@ -3,6 +3,10 @@ title: Python Security 2026 Overview
 short_title: Python Security 2026 Overview
 ---
 
+:::{note}
+This report is a work in progress and will remain so until the year has ended. It is neither complete nor final and may contain typos. After all, it is not AI-generated slob.
+:::
+
 **Python Security 2026:Trends and Risks**
 
 ## Summary
@@ -11,17 +15,21 @@ Python has become one of the most widely used programming languages in scientifi
 
 ## Python Popularity and State of the Ecosystem
 
-From a security risk perspective, the popularity of a programming language is a double-edged sword. Widely adopted, actively maintained languages inevitably attract threat actors looking for maximum reach. However, when a dominant language is stewarded by a non-profit organisation—such as the Python Software Foundation (PSF)—that scale also provides distinct defensive advantages:
+From a security risk perspective, the popularity of a programming language is a double-edged sword. Widely adopted, actively maintained languages inevitably attract threat actors looking for maximum reach. Python is stewarded by a non-profit organisation, the Python Software Foundation (PSF). From a security perspective this gives the following advantages:
 
-* **Structured Governance:** Maintenance is well-organised and governed by established, strictly followed security procedures.  
+* **Structured and Open Governance:** Maintenance is well-organised and governed by established, strictly followed security procedures. All procedures, and decisions made are archived can be read by anyone.
 * **Open Collaboration:** A global community of contributors can openly inspect code, propose patches, and drive security enhancements.  
 * **Aligned Ecosystem:** Both commercial enterprises and non-profit organisations actively invest in the same core objective: keeping the language secure and strengthening its defences.
 
 ### Global Developer Reach
 
-Various industry studies attempt to measure the global Python developer base. Synthesising these publications yields a conservative consensus estimate of **12 million Python programmers worldwide** actively writing Python code, scripts, and applications.
+Various studies attempt to measure the global Python developer base. Synthesising these publications yields a conservative consensus estimate of **12 million Python programmers worldwide** actively writing Python code, scripts, and applications.
 
-The end-user footprint is vastly larger. Countless enterprise systems, data pipelines, and major web applications rely entirely—or in substantial part—on Python under the hood. Multiple industry benchmarks confirm that Python remains the most popular programming technology globally, with its adoption and impact continuing to outpace competing languages.
+The end-user footprint of users of Python applications is much larger. Countless enterprise systems, data pipelines, and major web applications rely entirely—or in substantial part—on Python under the hood. 
+
+Multiple industry benchmarks confirm that Python remains the most popular programming technology globally, with its adoption and impact continuing to outpace competing languages.
+
+Most people are not aware that they are using Python applications or websites created with Python based software frameworks. Which is good. Anyone can use Python applications. On every device, without knowing it is created using Python code.
 
 ### Community and Code Hosting Footprint
 
@@ -39,12 +47,12 @@ Python’s scale is clearly visible across major developer communities and publi
 
 ### PyPI and Other Package Repositories in 2026
 
-The official Python Package Index ([PyPI.org](https://pypi.org/)) illustrates the sheer scale of reusable open-source components available to Python developers:
+The official Python Package Index ([PyPI.org](https://pypi.org/)) illustrates the immense scale of reusable open-source components available to Python developers:
 
 * **Hosted projects (packages):** 964,184  
 * **Registered users:** 1,147,126
 
-Even these figures capture only a fraction of the Python software in existence:
+These numbers capture only a **fraction** of the Python software in existence:
 
 * **Proprietary software** — Commercial and internal enterprise Python applications are rarely published to public indexes.  
 * **Alternative repositories** — Scientific and data-science ecosystems rely heavily on alternative package managers and registries such as Conda, Conda-Forge and Mamba.  
@@ -69,8 +77,11 @@ There seems from typosquatting to the hijacking of releases for popular projects
 
 *source: https://ossf.github.io/malicious-packages/stats/*
 
-Crucially, **PyPI is a distribution repository — not a security auditor.** It does not audit uploaded packages, nor does it guarantee the quality or security of the code within any given package. Adopting robust preventive measures — such as using a reputable [Python SAST tool](https://nocomplexity.com/codeaudit/) and following established security checklists — is therefore essential before installing any package. 
+:::{attention} **PyPI is a distribution repository — not a security auditor.**
+PyPI does not audit uploaded packages, nor does it guarantee the quality or security of the code within any given package. 
 
+Adopting robust preventive measures — such as using a reputable [Python SAST tool](https://nocomplexity.com/codeaudit/) and following established [security checklists](../guidelines/secure_use.md) — is therefore essential before installing and using any Python package. 
+:::
 
 
 ### Global Search Trends and the AI Shift
@@ -110,11 +121,12 @@ Despite people increasingly using search engines and AI assistants to answer the
 
 **peps.python.org:**
 
-* 7.5 million unique visitors in the last three months (September–December 2026\)  
+* 7.5 million unique visitors in the last three months (September–December 2026)  
 * 68.2 million total visits in the same period  
 * An average visit duration of almost 20 minutes
 
-This shows that a large number of people remain actively engaged in creating, reading and reviewing Python Enhancement Proposals (PEPs). The language, and its community, are still very much alive.
+This shows that a large number of people remain actively engaged in creating, reading, and reviewing Python Enhancement Proposals (PEPs). The language and its community are very much alive.
+
 
 ### CPython activity
 
@@ -161,8 +173,10 @@ The data underlying this visualisation was retrieved from the National Vulnerabi
 
 The Python Package Index (PyPI) is the primary public package repository for Python. PyPI provides a range of security features to defend our users and the Python ecosystem from bad actors.
 
-:::{caution}
-The software packages on PyPI are not audit on security. PyPI does **NOT** check if code hosted is trustworthy!
+:::{caution} Software packages on PyPI are not validated on weaknesses and vulnerabilities.
+
+PyPI does **NOT** check if hosted code is trustworthy!
+
 PyPI cannot guarantee that a package is not malware, has severe weaknesses and should not be installed or used.
 :::
 
@@ -238,122 +252,60 @@ If you miss an imported paper that is not in this list, just use the [edit butto
 
 - Adaptive Hierarchical Evaluation of LLMs and SAST tools for CWE Prediction in Python, https://arxiv.org/abs/2601.01320v1
 
-+++
-
-
 
 -  A Prompt-Based Framework for Loop Vulnerability Detection Using Local LLMs, https://arxiv.org/abs/2601.15352
 
-+++
-
-
 
 - Beyond Source: An Empirical Study of Python Bytecode Security Risks, https://arxiv.org/abs/2608.12853
-
-+++
-
 
 
 - Can Adversarial Code Comments Fool AI Security Reviewers, https://arxiv.org/abs/2602.16741
 
 
-+++
-
 
 -  CHASE: LLM Agents for Dissecting Malicious PyPI Packages, https://arxiv.org/abs/2601.06838
-
-+++
-
 
 
 - ContraFix: Skill-Enhanced Contrastive Runtime Analysis for Vulnerability Repair, https://arxiv.org/abs/2605.17450
 
 
-+++
-
 
 - Cross-Ecosystem Vulnerability Analysis for Python Applications, https://arxiv.org/abs/2603.18693v1 
 
-
-+++
 
 
 - CrossCommitVuln-Bench: A Dataset of Multi-Commit Python Vulnerabilities Invisible to Per-Commit Static Analysis, https://arxiv.org/abs/2604.21917
 
 
-+++
-
-
-
 - Cutting the Gordian Knot: Detecting Malicious PyPI Packages via a Knowledge-Mining Framework,https://arxiv.org/abs/2601.16463
 
-
-+++
-
-
-
 - Detecting Security Vulnerabilities Using Static Aspect Analysis, https://arxiv.org/abs/2601.15154
-
-+++
-
 
 - DREA: Decoupled Reasoning and Exploration Agents for Repository-Level Vulnerability Detection, https://arxiv.org/abs/2607.13439
 
 
-+++
-
-
 - Learn from Your Mistakes: Tree-like Self-Play for Secure Code LLMs, https://arxiv.org/abs/2606.03489
-
-+++
 
 
 - LLM-Enhanced Hierarchical Heterogeneous Graph Representation Learning for Malicious Python Package Detection — https://arxiv.org/abs/2607.03350
 
 
-+++
-
-
 - Many Hands Make Light Work: An LLM-based Multi-Agent System for Detecting Malicious PyPI Packages,https://arxiv.org/abs/2601.12148
-
-
-+++
 
 
 - Names Can Hurt: Spotting Slopsquatting Risks Caused by Package Name Hallucinations in Local Coding LLMs, https://arxiv.org/abs/2608.23897
 
-
-+++
-
-
 - No Snake Oil: Verifying Python Package Builds, https://arxiv.org/abs/2607.21888
-
-
-+++
-
 
 - PYPILINE: Malicious PyPI Package Detection via Suspicious API Knowledge and Agent Workflow, https://arxiv.org/abs/2606.19063
 
-
-+++
-
-
 - Quality and Security Signals in AI-Generated Python Refactoring Pull Requests, https://arxiv.org/abs/2605.21453
-
-
-+++
 
 
 - Securing AI-Generated Code: A Just-in-Time Vulnerability Detection and Remediation Pipeline, https://arxiv.org/abs/2608.16187
 
 
-+++
-
-
 - SMTpip: Interpreter-Aware SMT-Based Dependency Conflict Resolution for Restoring Python Source-Code Executability, https://arxiv.org/abs/2608.15886v1 
-
-
-+++
 
 
 - SnakeCharmer: Automatic Fuzzing Harness Generation for Pure and Hybrid Python Libraries, https://doi.org/10.1145/3797066 , code on https://github.com/FuturesLab/SnakeCharmer
@@ -361,14 +313,11 @@ If you miss an imported paper that is not in this list, just use the [edit butto
 - The First Large-Scale Systematic Study of Python Class Pollution Vulnerability, https://ieeexplore.ieee.org/document/11573593
 
 
-+++
-
 
 - The Range Shrinks, the Threat Remains: Re-evaluating LLM Package Hallucinations on the 2026 Frontier-Model Cohort — https://arxiv.org/abs/2605.17062
 
 -  Uncovering Similar but Different Packages in PyPI and Potential Security Threats, https://doi.org/10.1145/3808217
 
-+++
 
 
 - Vulnerability Detection with Interprocedural Context in Multiple Languages: Assessing Effectiveness and Cost of Modern LLMs, https://arxiv.org/abs/2604.08417
