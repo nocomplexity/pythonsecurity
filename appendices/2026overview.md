@@ -377,14 +377,15 @@ Python 3.15 does of course not make insecure or weak Python code secure. It does
 ## Python Weaknesses
 Python Code Audit is a Static Application Security Testing (SAST) tool used to identify security weaknesses in Python code. To gain a better grasp of the state of Python security, a good starting point is analysing and comparing weaknesses found in commonly used Python packages. What trends and conclusions emerge when different categories of packages are examined?
 
-### Eval findings in CLI modules
+### Findings in CLI modules
+
 One widely used category of external libraries comprises frameworks and helpers for building command-line interface (CLI) applications.
+
+*All research on these CLI modules was conducted in December 2026, so the figures reflect PyPI.org download counts from November 2026.*
 
 Relying on weak or abandoned modules is an open invitation to security incidents. With this in mind, I reviewed an opinionated selection of twenty CLI modules in widespread use.
 
 The CLI modules analysed, sorted by recency of update, are:
-
-All research done on these CLI modules is done in december 2026, so the updates reflect the downloads counts from PyPI.org from november 2026.
 
 
 | name | usage\_indication | days\_since\_last\_update |
