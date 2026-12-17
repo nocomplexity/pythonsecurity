@@ -314,7 +314,7 @@ If you miss an imported paper that is not in this list, just use the [edit butto
 - SMTpip: Interpreter-Aware SMT-Based Dependency Conflict Resolution for Restoring Python Source-Code Executability, https://arxiv.org/abs/2608.15886v1 
 
 
-- SnakeCharmer: Automatic Fuzzing Harness Generation for Pure and Hybrid Python Libraries, https://doi.org/10.1145/3797066 , code on https://github.com/FuturesLab/SnakeCharmer
+- SnakeCharmer: Automatic Fuzzing Harness Generation for Pure and Hybrid Python Libraries, [https://doi.org/10.1145/3797066](https://dl.acm.org/doi/10.1145/3797066) , code on https://github.com/FuturesLab/SnakeCharmer
 
 - The First Large-Scale Systematic Study of Python Class Pollution Vulnerability, https://ieeexplore.ieee.org/document/11573593
 
@@ -322,7 +322,7 @@ If you miss an imported paper that is not in this list, just use the [edit butto
 
 - The Range Shrinks, the Threat Remains: Re-evaluating LLM Package Hallucinations on the 2026 Frontier-Model Cohort — https://arxiv.org/abs/2605.17062
 
--  Uncovering Similar but Different Packages in PyPI and Potential Security Threats, https://doi.org/10.1145/3808217
+-  Uncovering Similar but Different Packages in PyPI and Potential Security Threats, [https://doi.org/10.1145/3808217](https://dl.acm.org/doi/10.1145/3808217)
 
 
 
@@ -373,3 +373,63 @@ UTF-8 as the default encoding ([PEP 686](https://peps.python.org/pep-0686/)) rem
 
 
 Python 3.15 does of course not make insecure or weak Python code secure. It does, however, make common operations, like HTTPS connections, archive extraction, cookie handling and hostname resolution, harder to get wrong.
+
+## Python Weaknesses
+Python Code Audit is a Static Application Security Testing (SAST) tool used to identify security weaknesses in Python code. To gain a better grasp of the state of Python security, a good starting point is analysing and comparing weaknesses found in commonly used Python packages. What trends and conclusions emerge when different categories of packages are examined?
+
+### Eval findings in CLI modules
+One widely used category of external libraries comprises frameworks and helpers for building command-line interface (CLI) applications.
+
+Relying on weak or abandoned modules is an open invitation to security incidents. With this in mind, I reviewed an opinionated selection of twenty CLI modules in widespread use.
+
+The CLI modules analysed, sorted by recency of update, are:
+
+All research done on these CLI modules is done in december 2026, so the updates reflect the downloads counts from PyPI.org from november 2026.
+
+
+| name | usage\_indication | days\_since\_last\_update |
+| :---- | :---- | :---- |
+| typer | 329133430 | 1 |
+| tqdm | 527749084 | 2 |
+| cyclopts | 141662055 | 4 |
+| termcolor | 80245530 | 11 |
+| prettytable | 52970370 | 30 |
+| click | 1172669099 | 41 |
+| cliff | 1229389 | 56 |
+| plac | 1094388 | 101 |
+| prompt-toolkit | 237873706 | 144 |
+| cement | 408446 | 157 |
+| textual | 60937606 | 170 |
+| rich | 642867466 | 249 |
+| tabulate | 238665052 | 288 |
+| questionary | 32566600 | 476 |
+| fire | 21963422 | 488 |
+| inquirer | 4730593 | 502 |
+| alive-progress | 3119460 | 515 |
+| cleo | 43559955 | 1144 |
+| colorama | 306824557 | 1514 |
+| docopt | 24966242 | 4567 |
+
+The plot below shows each CLI package against the date of its most recent update on PyPI.org, with the bars coloured according to a staleness threshold:
+- Green: updated within the last 90 days
+- Yellow: last updated between 90 and 320 days ago
+- Red: last updated more than 320 days ago
+
+
+![update_stat_plot](/images/securityreport/cli_modules_1.png)
+
+![download_stat)plot](/images/securityreport/cli_modules_2.png)
+
+A striking observation is that several of these CLI modules remain very popular despite not having been updated within a reasonable timeframe.
+
+Next, we examine the cumulative weaknesses across this collection of CLI modules.
+
+
+![weaknesses_view_cli_modules](/images/securityreport/cli_modules_3.png)
+
+The weaknesses assert, pass, input, and continue are not shown in this plot. Despite the risks associated with these constructs, many widely used CLI frameworks rely on assert statements in production code. The heavy use of pass is similarly concerning, since proper exception handling is vital for security.
+
+
+![bar_plot_weaknesses_cli_modules](/images/securityreport/cli_modules_4.png)
+
+Of course, more solid conclusions would require each CLI module to be examined separately and in depth. The general takeaway, however, is clear: always exercise caution when using external CLI modules. After all, a Python program built on an insecure foundation inherits all of that misery at once.
