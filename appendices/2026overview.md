@@ -1,6 +1,6 @@
 ---
-title: Python Security 2026 Overview
-short_title: Python Security 2026 Overview
+title: The State Of Python Security 2026
+short_title: The State Of Python Security 2026
 ---
 
 :::{note}
@@ -66,10 +66,7 @@ The number of projects hosted on PyPI is rising sharply: in under three years, t
 
 ### PyPI malware handling in 2026
 
-
-In 2026 PyPI received an average of more than 270 malware reports each month while employing only one full-time security engineer.
-
-There seems from typosquatting to the hijacking of releases for popular projects. In response.
+In 2026, PyPI received an average of more than 270 malware reports each month while employing only one full-time security engineer. These reports ranged from typosquatting to the hijacking of releases for popular projects.
 
 ![malicious_packages](/images/malicious_packages_stats2026.png)
 
@@ -376,6 +373,73 @@ Python 3.15 does of course not make insecure or weak Python code secure. It does
 
 ## Python Weaknesses
 Python Code Audit is a Static Application Security Testing (SAST) tool used to identify security weaknesses in Python code. To gain a better grasp of the state of Python security, a good starting point is analysing and comparing weaknesses found in commonly used Python packages. What trends and conclusions emerge when different categories of packages are examined?
+
+:::{note}
+I deliberately do not expose weaknesses in individual Python packages. Doing so would be unethical and would add no value to this report. However, if you use any of the Python libraries mentioned, you should always run a SAST scan regularly before using them.
+:::
+
+### Finding in new Python modules
+
+Creating new Python packages on PyPI has become simple due to the heavy use of AI tools. In the past, anyone who wanted to share a Python module on PyPI had to perform some extra manual steps on the CLI besides structuring the package for 'external' use.
+
+From a security point of view, it is therefore interesting to see whether some general observations can be made about newly uploaded Python modules on PyPI in 2026. I look at weaknesses in the Python code only.
+
+
+When analysing newly uploaded packages on PyPI, you quickly see why the explosion in the package count on PyPI is possible: many newly created packages on PyPI.org are nothing but empty placeholders or URLs to commercial offerings, since no installable package with any meaningful functionality is present. They merely pass the upload requirements. When a newly updated Python package cannot be installed using `pip install [packagename]`, you should be warned!
+
+It also hurts when I see new security packages published on PyPI that fail all requirements of any reasonable checklist for Python security applications, such as [this checklist](/guidelines/validatetips.md).
+
+
+
+The list with analysed Python modules is:
+- [patchwork-scan](https://pypi.org/project/patchwork-scan)
+- [agent-memo-cli](https://pypi.org/project/agent-memo-cli)
+- [liborigin-mcp](https://pypi.org/project/liborigin-mcp)
+- [agentteam-cli](https://pypi.org/project/agentteam-cli)
+- [biotrace2csv](https://pypi.org/project/biotrace2csv)
+- [scraman](https://pypi.org/project/scraman)
+- [scandy-online](https://pypi.org/project/scandy-online)
+- [pytest-claims](https://pypi.org/project/pytest-claims)
+- [threads-cli](https://pypi.org/project/threads-cli)
+- [wprotect](https://pypi.org/project/wprotect)
+- [promptcheck-cli](https://pypi.org/project/promptcheck-cli)
+- [x402verify](https://pypi.org/project/x402verify)
+- [openbadgefactory](https://pypi.org/project/openbadgefactory)
+- [e2gscore](https://pypi.org/project/e2gscore)
+- [langchain-shinapi](https://pypi.org/project/langchain-shinapi)
+- [dirtlathe](https://pypi.org/project/dirtlathe)
+- [orbit-security](https://pypi.org/project/orbit-security)
+
+Validation of a recent update on PyPI.org shows that these are indeed all packages with a recent update (<90 days):
+
+![plot1](/images/securityreport/new_packages_plot_1.png)
+
+To my surprise, some newly updated packages already have significant usage:
+
+![plot2](/images/securityreport/new_packages_plot_2.png)
+
+*All newly updated packages on PyPI have always had approximately `500` downloads. This is due to the fact that there are services that replicate new PyPI packages, and there are PyPI mirrors.*
+
+A look at the cumulative weaknesses for this collection of Python modules gives:
+
+![plot3](/images/securityreport/new_packages_plot_3.png)
+
+![plot4](/images/securityreport/new_packages_plot_4.png)
+
+The constructs `assert` and `pass` are not shown, but these are, as always, constructs that are heavily used and are fuel for future security risks when using this code.
+
+Worrying is the use of the following constructs:
+- `subprocess.run`
+- `os.chmod`
+- `importlib.import_module`
+- `shutil.rmtree`
+- `os.access`
+- `compile`
+
+This is a sign that newly created packages on PyPI are seldom secure by default.
+
+Almost all Python modules in this collection depend on some AI agent or are created with AI. Some seem to be created without any human intervention. Unfortunately, secure Python programming is not the default mode of operation when AI creates software.
+
 
 ### Findings in CLI modules
 
