@@ -578,7 +578,7 @@ Python is very strong in handling data. But data should not be stored unencrypte
 
 ### AI-powered hacks
 
-All Python applications can and will be targeted by automated AI hacks to find vulnerabilities to steal data, plant malware, or cause other permanent damaging actions. FOSS software is not automatically more secure than commercial software. Besides following security programming guidelines for Python, you should absolutely practice and embrace a [security by design](https://nocomplexity.github.io/securitybydesign/) approach—even if you are just "using" an application of others.
+All Python applications can and will be targeted by automated AI hacks to find vulnerabilities to steal data, plant malware, or cause other permanent damaging actions. FOSS software is not automatically more secure than commercial software. Besides following [security programming guidelines](/guidelines/securecoding.md) for Python, you should absolutely practice and embrace a [security by design](https://nocomplexity.github.io/securitybydesign/) approach—even if you are just "using" an application of others.
 
 Agentic AI will become a new attack surface for Python applications:
 
