@@ -1,17 +1,41 @@
 ---
-title: The State Of Python Security 2026
-short_title: The State Of Python Security 2026
+title: The State of Python Security 2026
+short_title: The State of Python Security 2026
 ---
 
 :::{note}
 This report is a work in progress and will remain so until the year has ended. It is neither complete nor final and may contain typos. After all, it is not AI-generated slob.
 :::
 
-**Python Security 2026:Trends and Risks**
 
-## Summary
 
-Python has become one of the most widely used programming languages in scientific computing, data analysis, web services and automation. Its extensive standard library and dynamic nature, however, introduce a large attack surface. Python applications have become an increasingly attractive target for malicious actors.
+## Summary over 2026
+
+*Python Security 2026:Trends and Risks*
+
+Python has become one of the most widely used programming languages in scientific computing, data analysis, web services, and automation. Its extensive standard library and dynamic nature, however, introduce a large attack surface, and Python applications have become an increasingly attractive target for malicious actors.
+
+### Key observations from 2026
+
+- The majority of new packages published daily on PyPI definitely do not comply with the PyPI Acceptable Use Policy.
+- In 2026, PyPI received an average of more than **270 malware** reports each month.
+- The number of projects (packages) hosted on PyPI is **964,184 **and is still rising.
+- The number of registered CVEs (Common Vulnerabilities and Exposures) involving Python software remains disproportionately low.
+
+### Popularity and adoption
+
+- Python remains highly popular:
+  - The number of Python repositories on [github.com](https://github.com) (excluding forks) is approximately 7.7 million.
+  - [Docs.Python.org](https://docs.python.org) received 52.1 million unique visitors over a 12-month period.
+  - A conservative estimate puts the number of Python programmers worldwide actively writing Python code, scripts, and applications at 12 million.
+
+### Security concerns
+
+- Many Python applications use Python exception statements in an insecure way. Using `pass` or `continue` is inherently dangerous, as it creates silent failure conditions that can mask security vulnerabilities and enable attacks.
+- Far too many Python applications use `assert` (assertions) in production code, which can [introduce serious security risks](https://nocomplexity.github.io/pythonsecurity/assert/).
+- AI tools generate insecure Python code almost by default.
+- Many popular Python CLI modules and frameworks have not been updated within a reasonable timeframe, which is a risk from a security point of view.
+
 
 ## Python Popularity and State of the Ecosystem
 
@@ -385,7 +409,10 @@ Creating new Python packages on PyPI has become simple due to the heavy use of A
 From a security point of view, it is therefore interesting to see whether some general observations can be made about newly uploaded Python modules on PyPI in 2026. I look at weaknesses in the Python code only.
 
 
-When analysing newly uploaded packages on PyPI, you quickly see why the explosion in the package count on PyPI is possible: many newly created packages on PyPI.org are nothing but empty placeholders or URLs to commercial offerings, since no installable package with any meaningful functionality is present. They merely pass the upload requirements. When a newly updated Python package cannot be installed using `pip install [packagename]`, you should be warned!
+When analysing newly uploaded packages on PyPI, you quickly see why the explosion in the package count on PyPI is possible: many newly created packages on PyPI.org are nothing but empty placeholders or URLs to commercial offerings, since no installable package with any meaningful functionality is present. They merely pass the upload requirements. When a newly updated Python package cannot be installed using `pip install [packagename]`, you should be warned! 
+The majority of new packages published daily on PyPI definitely do not comply with the PyPI Acceptable Use Policy.
+
+
 
 It also hurts when I see new security packages published on PyPI that fail all requirements of any reasonable checklist for Python security applications, such as [this checklist](/guidelines/validatetips.md).
 
@@ -498,3 +525,68 @@ The weaknesses assert, pass, input, and continue are not shown in this plot. Des
 ![bar_plot_weaknesses_cli_modules](/images/securityreport/cli_modules_4.png)
 
 Of course, more solid conclusions would require each CLI module to be examined separately and in depth. The general takeaway, however, is clear: always exercise caution when using external CLI modules. After all, a Python program built on an insecure foundation inherits all of that misery at once.
+
+
+## Python Security Challenges
+
+The key Python security challenges based on the 2026 review are:
+
+1. Supply chain security
+2. Shortage of human expertise
+3. Protection against data breaches
+4. Fighting AI-powered hacks
+
+### Supply chain security
+
+The number one security challenge for all Python projects is so-called supply chain security.
+
+Attacks can occur at every link in a typical software supply chain. There are source threats, build threats, usage threats, and dependency threats.
+
+:::{image} https://slsa.dev/spec/v1.2/images/supply-chain-threats.svg
+:alt: SLSA-dev
+:align: center
+:::
+
+
+There is no single simple solution for mitigating all kinds of supply chain security threats for Python software. There are some promising initiatives and half-baked solutions pushed by many industry vendors.
+
+SBOMs can help with managing metadata, especially software dependencies. However, using SBOMs creates administrative overhead, and an SBOM gives absolutely zero guarantees that the Python software has no weaknesses that can be easily exploited in your context. A Software Bill of Materials (SBOM) is a detailed inventory of all components, libraries, and dependencies used in a software application and the environment in which it was built.
+
+Determining and managing dependencies used for Python applications is not simple. [SEE LINK fundamentals/dependencies]
+
+A proven way to mitigate supply chain risks for Python applications is to use only software that meets [Reproducible Builds criteria](/guidelines/validatetips.md). 
+
+### Shortage of human expertise
+
+Human expertise is, and has been for a long time, a real pain point for Python security.
+
+With the rise of LLMs and the massive use of AI agents to create Python programs, more and more Python scripts, applications, and packages are being created. But AI use leads to many security challenges. For example, by default, Python programs created with the use of AI are not secure by design. AI does not by default create [secure Python code](/fundamentals/ai_security.md) , and [security by design](https://nocomplexity.github.io/securitybydesign/) means far more than just creating Python code.
+
+Security requires in-depth expertise in several technical areas. The combination of deep knowledge and expertise with Python code is relatively small given the immense number of applications, companies, and foundations that use Python software.
+
+A directly related issue with the human factor is the often very low security awareness, which is also linked to the misbelief that Python software is secure by default. Of course, Python is a good, safe choice since it can be regarded as a memory-safe programming language. But this does not make programs created with Python immune to many modern cybersecurity threats.
+
+Despite the buzz that many jobs will soon become obsolete due to AI, there are essential knowledge tasks that cannot be automated with AI:
+
+- You cannot automate risk decisions.
+- You cannot automate architecture decisions on complex system integrations when privacy and security really matter.
+- Experienced Python experts with deep security knowledge will be needed to discover and design solutions for novel security attacks on systems where Python software is used.
+
+### Protection against data breaches
+
+Python is very strong in handling data. But data should not be stored unencrypted and accessible without proper authorization and authentication. Python software that can access valuable data should be audited periodically and independently. Weaknesses in Python software that can access data, whether via APIs, messages, or database connections, should be prevented. Since risks can and will never be zero, the only feasible solution to prevent data breaches is to practice [security by design](https://nocomplexity.github.io/securitybydesign/).
+
+### AI-powered hacks
+
+All Python applications can and will be targeted by automated AI hacks to find vulnerabilities to steal data, plant malware, or cause other permanent damaging actions. FOSS software is not automatically more secure than commercial software. Besides following security programming guidelines for Python, you should absolutely practice and embrace a [security by design](https://nocomplexity.github.io/securitybydesign/) approach—even if you are just "using" an application of others.
+
+Agentic AI will become a new attack surface for Python applications:
+
+- Overprivileged AI agents introduce significant security risks
+- AI agents are targets for prompt injection attacks
+- Agent-to-agent communications create new attack pathways
+- AI agents will increase supply chain risks
+
+However, the most advanced hacks powered by AI will not touch software. They will target the use of deepfake technology (e.g., voice, video, text documents) to breach and steal valuable assets (data, money, personal records, etc.) using social engineering. Any tool that claims to be able to detect advanced deepfakes is, at best, a costly lesson for the buyer.
+
+But remember: security by design makes you significantly more resilient, but no approach or tool can make you immune to cybersecurity threats. By following [security by design](https://nocomplexity.github.io/securitybydesign/) principles, you can and should drastically reduce risk before it is too late.
