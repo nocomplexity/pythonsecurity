@@ -19,8 +19,9 @@ Python has become one of the most widely used programming languages in scientifi
 
 - The majority of new packages published daily on PyPI definitely do not comply with the PyPI Acceptable Use Policy.
 - In 2026, PyPI received an average of more than **270 malware** reports each month.
-- The number of projects (packages) hosted on PyPI is **964,184 **and is still rising.
+- The number of projects (packages) hosted on PyPI is **964,184** and is still rising.
 - The number of registered CVEs (Common Vulnerabilities and Exposures) involving Python software remains disproportionately low.
+- The popularity of a Python package is no indication of whether the module contains security weaknesses that could lead to vulnerabilities.
 
 ### Popularity and adoption
 
