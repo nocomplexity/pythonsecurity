@@ -566,7 +566,7 @@ There is no single simple solution for mitigating all kinds of supply chain secu
 
 SBOMs can help with managing metadata, especially software dependencies. However, using SBOMs creates administrative overhead, and an SBOM gives absolutely zero guarantees that the Python software has no weaknesses that can be easily exploited in your context. A Software Bill of Materials (SBOM) is a detailed inventory of all components, libraries, and dependencies used in a software application and the environment in which it was built.
 
-Determining and managing dependencies used for Python applications is not simple. [SEE LINK fundamentals/dependencies]
+Determining and managing [dependencies](/fundamentals/dependencies.md) used for Python applications is not simple. 
 
 A proven way to mitigate supply chain risks for Python applications is to use only software that meets [Reproducible Builds criteria](/guidelines/validatetips.md). 
 
