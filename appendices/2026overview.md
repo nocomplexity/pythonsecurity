@@ -3,10 +3,14 @@ title: The State of Python Security 2026
 short_title: The State of Python Security 2026
 ---
 
-:::{note}
-This report is a work in progress and will remain so until the year has ended. It is neither complete nor final and may contain typos. After all, it is not AI-generated slob.
+
++++{"no-pdf": true}
+## Table Of Content
+:::{toc}
+:context: page
 :::
 
++++
 
 
 ## Summary over 2026
@@ -26,16 +30,16 @@ Python has become one of the most widely used programming languages in scientifi
 ### Popularity and adoption
 
 - Python remains highly popular:
-  - The number of Python repositories on [github.com](https://github.com) (excluding forks) is approximately 7.7 million.
-  - [Docs.Python.org](https://docs.python.org) received 52.1 million unique visitors over a 12-month period.
-  - A conservative estimate puts the number of Python programmers worldwide actively writing Python code, scripts, and applications at 12 million.
+  - The number of Python repositories on [github.com](https://github.com) (excluding forks) is approximately **7.7 million**.
+  - [Docs.Python.org](https://docs.python.org) received **52.1 million** unique visitors over a 12-month period.
+  - A conservative estimate puts the number of Python programmers worldwide actively writing Python code, scripts, and applications at **12 million**.
 
 ### Security concerns
 
 - Many Python applications use Python exception statements in an insecure way. Using `pass` or `continue` is inherently dangerous, as it creates silent failure conditions that can mask security vulnerabilities and enable attacks.
 - Far too many Python applications use `assert` (assertions) in production code, which can [introduce serious security risks](https://nocomplexity.github.io/pythonsecurity/assert/).
 - AI tools generate insecure Python code almost by default.
-- Many popular Python CLI modules and frameworks have not been updated within a reasonable timeframe, which is a risk from a security point of view.
+- Many popular Python CLI modules and frameworks have not been updated within a reasonable time frame, which is a risk from a security point of view.
 
 
 ## Python Popularity and State of the Ecosystem
@@ -72,7 +76,7 @@ Python’s scale is clearly visible across major developer communities and publi
 
 ### PyPI and Other Package Repositories in 2026
 
-The official Python Package Index ([PyPI.org](https://pypi.org/)) illustrates the immense scale of reusable open-source components available to Python developers:
+The official [Python Package Index](PyPI.org) (https://pypi.org/)) illustrates the immense scale of reusable open-source components available to Python developers:
 
 * **Hosted projects (packages):** 964,184  
 * **Registered users:** 1,147,126
@@ -154,6 +158,14 @@ This shows that a large number of people remain actively engaged in creating, re
 
 CPython is the reference implementation of Python and the most widely used Python runtime. From a security perspective, a brief review of community activity is therefore worthwhile.
 
+Active contributors for CPython:
+
+![contributors](/images/securityreport/cpython_contributors_2026.png)
+
+([source](https://insights.linuxfoundation.org/project/python-cpython/contributors?timeRange=past365days&start=2025-12-22&end=2026-12-22&widget=active-contributors))
+
+An Active contributor is someone who did some activities such as commits, issues, or pull requests.
+
 ![cpython_commits2026](/images/cpython_commits_2026.png)
 
 
@@ -199,7 +211,7 @@ The data underlying this visualisation was retrieved from the National Vulnerabi
 
 ## PyPI Security Blogs
 
-The Python Package Index (PyPI) is the primary public package repository for Python. PyPI provides a range of security features to defend our users and the Python ecosystem from bad actors.
+The Python Package Index ([PyPI](PyPI.org)) is the primary public package repository for Python. PyPI provides a range of security features to defend our users and the Python ecosystem from bad actors.
 
 :::{caution} Software packages on PyPI are not validated on weaknesses and vulnerabilities.
 
@@ -389,10 +401,11 @@ Web clients, scrapers and any code that resolves hostnames or processes cookies 
 
 ### Other security related improvements
 
-CLI tools for `gzip`, `tarfile` and `zipfile` no longer place the current directory first on `sys.path`, reducing module-shadowing risks. Bundled libraries (notably libexpat 2.9.0) address multiple CVEs. Path-related edge cases in `zoneinfo`, `tempfile` and Windows-specific code have been closed. The `pip` version shipped with [`ensurepip`](https://libexpat.github.io/) is now 26.2.2, and `mimetypes` on Windows relies solely on the registry.
+- CLI tools for `gzip`, `tarfile` and `zipfile` no longer place the current directory first on `sys.path`, reducing module-shadowing risks. Bundled libraries (notably libexpat 2.9.0) address multiple CVEs. Path-related edge cases in `zoneinfo`, `tempfile` and Windows-specific code have been closed. The `pip` version shipped with [`ensurepip`](https://libexpat.github.io/) is now 26.2.2, and `mimetypes` on Windows relies solely on the registry.
 
-UTF-8 as the default encoding ([PEP 686](https://peps.python.org/pep-0686/)) removes a class of locale-dependent surprises that occasionally contributed to injection or misinterpretation bugs.
+- UTF-8 as the default encoding ([PEP 686](https://peps.python.org/pep-0686/)) removes a class of locale-dependent surprises that occasionally contributed to injection or misinterpretation bugs.
 
+- [PEP 829](https://peps.python.org/pep-0829/) (Python 3.15) replaced the historically dangerous `.pth` startup mechanism with more explicit `.start` files, though residual risks remain if site initialization is not disabled.
 
 Python 3.15 does of course not make insecure or weak Python code secure. It does, however, make common operations, like HTTPS connections, archive extraction, cookie handling and hostname resolution, harder to get wrong.
 
