@@ -588,7 +588,7 @@ Despite the buzz that many jobs will soon become obsolete due to AI, there are e
 
 ### Protection against data breaches
 
-Python is very strong in handling data. But data should not be stored unencrypted and accessible without proper authorization and authentication. Python software that can access valuable data should be audited periodically and independently. Weaknesses in Python software that can access data, whether via APIs, messages, or database connections, should be prevented. Since risks can and will never be zero, the only feasible solution to prevent data breaches is to practice [security by design](https://nocomplexity.github.io/securitybydesign/).
+Python is very strong in handling data. But data should not be stored unencrypted and accessible without proper authorisation and authentication. Python software that can access valuable data should be audited periodically and independently. Weaknesses in Python software that can access data, whether via APIs, messages, or database connections, should be prevented. Since risks can and will never be zero, the only feasible solution to prevent data breaches is to practice [security by design](https://nocomplexity.github.io/securitybydesign/).
 
 ### AI-powered hacks
 
