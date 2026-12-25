@@ -33,8 +33,6 @@ A single tool will never solve all cybersecurity challenges. Effective security 
 I am an active member of [OWASP](owasp.org), a community where security professionals collaborate to share knowledge, experiences, and practical solutions with the goal of making our digital world safer.
 
 
-
-
 +++{"no-pdf": true}
 
 ## Other NO|Complexity Publications
@@ -51,6 +49,11 @@ I am an active member of [OWASP](owasp.org), a community where security professi
 Modern Python source code security analyser. A local-first, FOSS tool that makes security checks simple for everyone.
 :::
 
+:::{card}
+:link: https://nocomplexity.com/fileaudit
+:header: 😀 **Python File Audit**        
+Python File Audit protects your code from file-based attacks with one line.
+:::
 
 :::{card}
 :link: https://nocomplexity.com/documents/securityarchitecture/introduction.html
@@ -160,3 +163,91 @@ This is an eBook with proven scientific tools and frameworks to help you effecti
 
 +++ 
 % End of part that will not be shown in PDF - automatic transform will not work - status May 2026 -
+
+% Creating the cards in typs (PDF output only)
+:::{raw:typst}
+#let card(link-url, header, body) = {
+  link(link-url)[
+    #box(
+      width: 100%,
+      fill: luma(98%),
+      stroke: 1pt + luma(85%),
+      radius: 8pt,
+      inset: 1.2em,
+    )[
+      #text(size: 1.15em)[#header]
+
+      #v(0.4em)
+
+      #body
+    ]
+  ]
+}
+
+*Other NO|Complexity Publications & Products*
+
+#card(
+  "https://nocomplexity.com/codeaudit",
+  [😀 *Python Code Audit*],
+  [Modern Python source code security analyser. A local-first, FOSS tool that makes security checks simple for everyone.]
+)
+
+#v(1em)
+
+
+#card(
+  "https://nocomplexity.com/fileaudit",
+  [😀 *Python File Audit*],        
+  [Python File Audit protects your code from file-based attacks with one line.]
+)
+
+#v(1em)
+
+#card(
+  "https://nocomplexity.com/documents/securityarchitecture/introduction.html",
+  [🤩 *Open Security Reference Architecture*],
+  [Cyber security can still be simple and effective.
+  Use this Playbook to create better and faster security solutions for your security use case.]
+)
+
+#v(1em)
+
+#card(
+  "https://nocomplexity.com/documents/securitybydesign/intro.html",
+  [😋 *Security By Design*],
+  [Security by design is a proven method to develop products that are less vulnerable for cyber security threats.
+  Master the topic quickly with this eBook.]
+)
+
+#v(1em)
+
+#card(
+  "https://nocomplexity.com/documents/securitysolutions/intro.html",
+  [🙃 *Open Security Solutions*],
+  [Given the vast array of FOSS cybersecurity products available, this publication offers a handcrafted curated selection.]
+)
+
+#v(1em)
+
+#card(
+  "https://nocomplexity.com/documents/reports/SimplifySecurity.pdf",
+  [😻 *Simplify Cyber Manifest*],
+  [A manifesto to revolutionize cybersecurity through simplification.]
+)
+
+#v(1em)
+
+#card(
+  "https://nocomplexity.com/documents/simplifysecurity/intro.html#",
+  [😉 *Simplify Security*],
+  [Find open simple cyber solutions that work. Simplify cyber security to accelerate its effectiveness.]
+)
+
+#v(1em)
+
+#card(
+  "https://nocomplexity.com/documents/simplifyprivacy/intro.html",
+  [😀 *Simplify Digital Privacy*],
+  [This digital Playbook is all about protecting _your_ digital privacy.]
+)
+:::

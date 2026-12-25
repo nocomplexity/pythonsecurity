@@ -37,6 +37,7 @@ An attestation describes how, when, and where a package was built or published.
 ### **Weakness**  
 A condition in software, firmware, hardware, or a service that, under certain circumstances, could contribute to the introduction of a vulnerability. A weakness is not necessarily exploitable on its own.
 
+(vulnerability)=
 ### **Vulnerability**  
 An exploitable weakness. A vulnerability is a specific flaw that an attacker can leverage to cause harm, such as unauthorised access, data leakage, or remote code execution.
 
