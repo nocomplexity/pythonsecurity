@@ -22,7 +22,7 @@ Transform how you write and review Python. Gain a deep, hands-on understanding o
 ## Goal
 
 :::{attention}
-The purpose of this book is to help Python developers and security analysts understand all the crucial aspects of Python security.
+The purpose of this book is to help Python developers and security analysts understand all crucial aspects of Python security.
 :::
 
 ## Pay What you can
